@@ -1,6 +1,7 @@
 1.14.3 - Unreleased
 -------------------
 
+- feat: Add :class:`.BillingLedger`, a correctable progressive tiered billing engine. It stores a :class:`.PriceTable` of :class:`.Plan` tiers plus individual :class:`.UsageRecord` entries, groups them by customer, plan and business month, and charges only the portion of each record that falls inside each tier, in date and usage id order. Back-dated or corrected usage, moved customers, plans or dates, and revised price tables all reprice the affected billing periods from the records themselves, instead of adding the new usage's fee to a monthly total. Batches of usage and price changes are atomic: an invalid tier table or a missing plan rejects the whole batch. :meth:`.BillingLedger.snapshot` returns immutable historical bills, and result tables retain native date and identifier types and exact :class:`decimal.Decimal` amounts.
 - feat: :class:`.Median`, :class:`.Percentiles`, :class:`.Quartiles`, :class:`.Quintiles`, :class:`.Deciles` and :class:`.IQR` can be applied to :class:`.TimeDelta` columns, like :class:`.Sum` and :class:`.Mean`.
 - fix: :meth:`.Table.distinct` now deduplicates rows when ``key`` is a sequence of column names.
 - fix: :class:`.Rank` ranks null values last when ``reverse=True``.

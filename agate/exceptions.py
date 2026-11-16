@@ -37,3 +37,41 @@ class FieldSizeLimitError(Exception):  # pragma: no cover
             'CSV contains a field longer than the maximum length of %i characters on line %i. Try raising the maximum '
             'with the field_size_limit parameter, or try setting quoting=csv.QUOTE_NONE.' % (limit, line_number)
         )
+
+
+class BillingError(ValueError):
+    """
+    A billing operation was rejected. No part of a rejected batch is applied.
+    """
+    pass
+
+
+class TierValidationError(BillingError):
+    """
+    A plan's tier table is invalid.
+
+    For example, the tiers overlap, leave a gap, do not start at zero, or
+    contain a negative price.
+    """
+    pass
+
+
+class MissingPlanError(BillingError, KeyError):
+    """
+    A usage record refers to a plan that is not present in the price table.
+    """
+    pass
+
+
+class DuplicateUsageError(BillingError):
+    """
+    A usage record was added with an id that is already in use.
+    """
+    pass
+
+
+class MissingUsageError(BillingError, KeyError):
+    """
+    A usage record was updated or deleted that does not exist.
+    """
+    pass
